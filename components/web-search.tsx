@@ -8,7 +8,9 @@ import type { SearchResult } from "@/lib/web";
  * For display, keep the first passage as plain text, trimmed to a readable length.
  */
 function cleanHighlight(text: string) {
-  const first = text.split(/\s(?:…|\.\.\.)\s/).find((part) => part.replace(/\[[^\]]*\]/g, "").trim().length > 40) ?? text;
+  // Prefer a prose passage: skip breadcrumb-only fragments and Markdown tables.
+  const isProse = (part: string) => part.replace(/\[[^\]]*\]/g, "").trim().length > 40 && (part.match(/\|/g) ?? []).length < 4;
+  const first = text.split(/\s(?:…|\.\.\.)\s/).find(isProse) ?? text;
   const body = first
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/\[[^\]]*>[^\]]*\]/g, " ")
