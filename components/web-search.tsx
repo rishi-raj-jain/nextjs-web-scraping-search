@@ -8,14 +8,16 @@ import type { SearchResult } from "@/lib/web";
  * For display, keep the first passage as plain text, trimmed to a readable length.
  */
 function cleanHighlight(text: string) {
-  const first = text.split(/\s\.\.\.\s/).find((part) => part.replace(/\[[^\]]*\]/g, "").trim().length > 40) ?? text;
+  const first = text.split(/\s(?:…|\.\.\.)\s/).find((part) => part.replace(/\[[^\]]*\]/g, "").trim().length > 40) ?? text;
   const body = first
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/\[[^\]]*>[^\]]*\]/g, " ")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/```[a-z]*/g, " ")
     .replace(/\*\*|`|\\/g, "")
-    .replace(/^[\s.\-–]+/, "")
+    .replace(/&#x20;|&nbsp;/g, " ")
+    .replace(/^[\s.…\-–]+/, "")
+    .replace(/^\[[^\]]*\]\s*/, "")
     .replace(/\s+/g, " ")
     .trim();
   return body.length > 320 ? `${body.slice(0, 320).trimEnd()}...` : body;
