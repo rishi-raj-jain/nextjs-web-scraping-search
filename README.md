@@ -6,7 +6,7 @@ A Next.js 16 app that adds three kinds of live web data with the [Context.dev](h
 - **Search route** (`/search`, `app/api/search/route.ts`): five live web results with the passages that answer the query.
 - **URL to Markdown** (`/scrape`, `app/api/scrape/route.ts`): any page's main content as clean Markdown, with JavaScript rendering included.
 
-Companion code for the article [How to Add Web Scraping and Search to a Next.js App](https://www.rishi.app/blog/how-to-add-web-scraping-and-search-to-a-nextjs-app).
+Companion code for the article [Web Data for Next.js 101: Scraping, Search, and Company Autofill](https://www.rishi.app/blog/nextjs-web-scraping-search-and-company-autofill).
 
 ## Run it
 
