@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Web scraping and search in a Next.js app
 
-## Getting Started
+A Next.js 16 app that adds three kinds of live web data with the [Context.dev](https://www.context.dev) API (formerly Brand.dev):
 
-First, run the development server:
+- **Onboarding autofill** (`/onboarding`, `app/api/brand/route.ts`): type a work email and the form fills in the company name, logo, brand colors, and description from the domain.
+- **Search route** (`/search`, `app/api/search/route.ts`): five live web results with the passages that answer the query.
+- **URL to Markdown** (`/scrape`, `app/api/scrape/route.ts`): any page's main content as clean Markdown, with JavaScript rendering included.
+
+Companion code for the article [How to Add Web Scraping and Search to a Next.js App](https://www.rishi.app/blog/how-to-add-web-scraping-and-search-to-a-nextjs-app).
+
+## Run it
 
 ```bash
+git clone https://github.com/rishi-raj-jain/nextjs-web-scraping-search
+cd nextjs-web-scraping-search
+npm install
+cp .env.example .env.local   # add your CONTEXT_DEV_API_KEY
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Get a key at [context.dev/signup](https://www.context.dev/signup). The free plan includes 1,000 credits a month and needs no card.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What each call costs
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | Context.dev call | Credits |
+| --- | --- | --- |
+| `/api/brand` | `brand.retrieve({ type: "by_domain" })` | 10 per lookup, cached by domain for a week |
+| `/api/search` | `web.search({ numResults: 5, highlightsOptions })` | 2 (1 per 10 results, 1 per 10 results for highlights) |
+| `/api/scrape` | `web.scrape({ formats: { markdown: true } })` | 1 per page |
 
-## Learn More
+Results are cached with `'use cache'` and `cacheLife`, and each route has a small per-IP rate limit (`lib/rate-limit.ts`) so a public deployment can't drain your credits.
 
-To learn more about Next.js, take a look at the following resources:
+## MCP for your coding agent
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The repo includes project MCP configs for the hosted Context.dev server (`https://mcp.context.dev/mcp`):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Claude Code: `.mcp.json`
+- Cursor: `.cursor/mcp.json`
+- VS Code: `.vscode/mcp.json`
 
-## Deploy on Vercel
+`web-search` and `web-scrape` work before sign-in. Other tools ask you to sign in with OAuth.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/rishi-raj-jain/nextjs-web-scraping-search&env=CONTEXT_DEV_API_KEY)
