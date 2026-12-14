@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The Pages Router version has its own config.
+    "pages-router/**",
   ]),
 ]);
 
